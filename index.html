@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Marketing Calendar 2026</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f5f5f7; --surface: #fff; --surface2: #f5f5f7; --surface3: #e8e8ed;
+  --text: #1d1d1f; --text2: #6e6e73; --text3: #aeaeb2;
+  --accent: #0071e3; --accent-lt: #e8f0fe; --accent-dk: #0066cc;
+  --red: #ff3b30; --red-lt: #fff5f4; --green: #34c759; --green-lt: #f0fff4;
+  --border: rgba(0,0,0,0.08); --border2: rgba(0,0,0,0.15);
+  --shadow: 0 4px 24px rgba(0,0,0,0.07),0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 24px 64px rgba(0,0,0,0.14),0 4px 16px rgba(0,0,0,0.06);
+  --radius: 16px; --radius-sm: 10px;
+  --font: -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;
+  --brand-color: #0071e3;
+}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+button{font-family:var(--font)}
+
+/* ── Loading ── */
+.loading{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:999;flex-direction:column;gap:14px}
+.spinner{width:28px;height:28px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading p{font-size:13px;color:var(--text2)}
+
+/* ── Setup ── */
+.setup-bg{position:fixed;inset:0;background:rgba(29,29,31,.65);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.setup-card{background:var(--surface);border-radius:24px;width:100%;max-width:460px;box-shadow:var(--shadow-lg);overflow:hidden;animation:popIn .3s cubic-bezier(.34,1.4,.64,1)}
+@keyframes popIn{from{opacity:0;transform:scale(.92) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.setup-hero{padding:32px 32px 24px;background:linear-gradient(160deg,#1d1d1f 0%,#2d2d2f 100%);text-align:center}
+.setup-hero .emoji{font-size:48px;display:block;margin-bottom:12px}
+.setup-hero h2{font-size:22px;font-weight:700;color:#fff;margin-bottom:8px}
+.setup-hero p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.6}
+.setup-body{padding:26px 30px 30px}
+.setup-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);margin-bottom:16px}
+.steps{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.step{display:flex;gap:11px;align-items:flex-start}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-text{font-size:13px;color:var(--text);line-height:1.55}
+.step-text a{color:var(--accent);text-decoration:none;font-weight:500}
+.step-text a:hover{text-decoration:underline}
+.step-text code{background:var(--surface2);padding:1px 6px;border-radius:5px;font-size:11.5px;font-family:'SF Mono','Courier New',monospace}
+.field-lbl{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px}
+.field-inp{width:100%;padding:13px 14px;border:1.5px solid var(--border2);border-radius:var(--radius-sm);font-size:14px;font-family:var(--font);color:var(--text);background:var(--surface2);outline:none;transition:border-color .15s,background .15s;margin-bottom:14px}
+.field-inp:focus{border-color:var(--accent);background:var(--surface)}
+.field-inp::placeholder{color:var(--text3)}
+.setup-cta{width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;transition:opacity .15s}
+.setup-cta:hover{opacity:.88}
+.setup-skip{display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--text2)}
+.setup-skip a{color:var(--accent);text-decoration:none}
+
+/* ── App ── */
+.app{display:none;flex-direction:column;min-height:100vh}
+
+/* ── Topbar ── */
+.topbar{background:rgba(255,255,255,.88);backdrop-filter:saturate(200%) blur(20px);-webkit-backdrop-filter:saturate(200%) blur(20px);border-bottom:1px solid var(--border);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:70}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.app-icon{width:36px;height:36px;background:var(--red);border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.app-icon .ai-mo{font-size:7px;font-weight:800;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:.3px}
+.app-icon .ai-dy{font-size:15px;font-weight:800;color:#fff;line-height:1}
+.topbar-title{font-size:16px;font-weight:700;color:var(--text);letter-spacing:-.2px}
+.topbar-sub{font-size:11px;color:var(--text2);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:6px}
+.tb-btn{height:34px;padding:0 13px;border-radius:17px;border:1px solid var(--border2);background:none;font-size:13px;font-weight:500;cursor:pointer;color:var(--text);display:flex;align-items:center;gap:5px;transition:background .12s;white-space:nowrap}
+.tb-btn:hover{background:var(--surface2)}
+.tb-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tb-btn.primary:hover{opacity:.88}
+.tb-btn svg{flex-shrink:0;width:14px;height:14px}
+@media(max-width:560px){.tb-btn .lbl{display:none}.tb-btn{padding:0 10px}}
+
+/* ── Brand Bar ── */
+.brand-bar{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 20px;position:sticky;top:60px;z-index:60}
+.brand-bar-inner{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:9px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.brand-bar-inner::-webkit-scrollbar{display:none}
+.brand-chip{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:6px 13px;border-radius:20px;border:1.5px solid var(--border2);background:none;font-size:13px;font-weight:500;cursor:pointer;color:var(--text2);transition:all .15s;white-space:nowrap}
+.brand-chip:hover{background:var(--surface3);color:var(--text)}
+.brand-chip.active{color:#fff;border-color:transparent}
+.brand-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.brand-edit-btn{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);border:none;color:inherit;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:12px;padding:0;flex-shrink:0}
+.brand-chip.active:hover .brand-edit-btn{display:flex}
+.add-brand-btn{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1.5px dashed var(--border2);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:18px;line-height:1;transition:all .15s}
+.add-brand-btn:hover{background:var(--accent-lt);color:var(--accent);border-color:var(--accent);border-style:solid}
+
+/* ── Month Strip ── */
+.month-strip-bar{background:rgba(255,255,255,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 20px;position:sticky;top:104px;z-index:50}
+.month-strip{display:flex;gap:2px;overflow-x:auto;padding:8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.month-strip::-webkit-scrollbar{display:none}
+.mchip{flex-shrink:0;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;border:none;background:none;cursor:pointer;color:var(--text2);transition:all .15s;position:relative}
+.mchip:hover{background:var(--surface3);color:var(--text)}
+.mchip.active{background:var(--brand-color);color:#fff;font-weight:600}
+.mchip.summary-chip.active{background:#1d1d1f;color:#fff}
+.mchip .mdot{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:3px;height:3px;border-radius:50%;background:var(--brand-color);display:none}
+.mchip.has-data .mdot{display:block}
+.mchip.active .mdot{background:rgba(255,255,255,.6)}
+
+/* ── Main layout ── */
+.main-layout{display:grid;grid-template-columns:1fr 308px;flex:1;align-items:start}
+@media(max-width:860px){.main-layout{grid-template-columns:1fr}}
+
+/* ── Calendar ── */
+.cal-wrap{padding:20px;min-width:0}
+.cal-card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.cal-header{display:grid;grid-template-columns:repeat(7,1fr);background:var(--surface2);border-bottom:1px solid var(--border)}
+.cal-header div{text-align:center;padding:10px 4px;font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.7px}
+.cal-header div:first-child{color:var(--red)}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr)}
+.cday{border-right:1px solid var(--border);border-bottom:1px solid var(--border);min-height:88px;padding:7px 6px;cursor:pointer;transition:background .1s;overflow:hidden}
+.cday:nth-child(7n){border-right:none}
+.cday:hover{background:#f0f6ff}
+.cday.blank{background:var(--surface2);cursor:default;pointer-events:none}
+.cday.today .cday-num{background:var(--red);color:#fff;border-radius:50%;font-weight:700}
+.cday.sunday .cday-num{color:var(--red)}
+.cday-num-row{height:26px;margin-bottom:4px}
+.cday-num{font-size:13px;font-weight:500;color:var(--text2);width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.act-chip{font-size:9.5px;border-radius:4px;padding:2px 5px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;line-height:1.45;max-width:100%}
+.act-chip.more-chip{background:var(--surface2);color:var(--text2);font-weight:400}
+
+/* ── Sidebar ── */
+.sidebar{border-left:1px solid var(--border);background:var(--surface);position:sticky;top:148px;max-height:calc(100vh - 148px);overflow-y:auto;display:flex;flex-direction:column}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:2px}
+@media(max-width:860px){.sidebar{position:static;max-height:none;border-left:none;border-top:1px solid var(--border)}}
+.sb-section{padding:18px;border-bottom:1px solid var(--border)}
+.sb-section:last-child{border-bottom:none;flex:1}
+.sb-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.imgs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.img-tile{position:relative;aspect-ratio:4/3;border-radius:var(--radius-sm);overflow:hidden;background:var(--surface2);cursor:zoom-in}
+.img-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.img-tile:hover img{transform:scale(1.04)}
+.img-tile-del{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:12px;padding:0;transition:background .12s}
+.img-tile:hover .img-tile-del{display:flex}
+.img-tile-del:hover{background:var(--red)}
+.add-photo-btn{width:100%;padding:10px;background:var(--surface2);border:1.5px dashed var(--border2);border-radius:var(--radius-sm);cursor:pointer;font-size:13px;color:var(--text2);display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.add-photo-btn:hover{background:var(--accent-lt);color:var(--accent);border-color:var(--accent);border-style:solid}
+.notes-ta{width:100%;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:11px 12px;font-size:13px;font-family:var(--font);color:var(--text);background:var(--surface2);resize:none;min-height:160px;line-height:1.7;outline:none;transition:border-color .15s,background .15s}
+.notes-ta:focus{border-color:var(--brand-color);background:var(--surface)}
+.notes-ta::placeholder{color:var(--text3)}
+.notes-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.save-btn{display:flex;align-items:center;gap:5px;padding:8px 18px;background:var(--brand-color);color:#fff;border:none;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .15s}
+.save-btn:hover{opacity:.88}
+.save-hint{font-size:11px;color:var(--text3)}
+.saved-pill{font-size:12px;color:var(--green);font-weight:600;display:none;align-items:center;gap:4px}
+.img-count{font-size:11px;font-weight:400;color:var(--text3)}
+
+/* ── Summary View ── */
+.summary-view{padding:24px;display:none}
+.summary-header{margin-bottom:20px}
+.summary-header h2{font-size:24px;font-weight:700;color:var(--text);letter-spacing:-.3px}
+.summary-header p{font-size:14px;color:var(--text2);margin-top:4px}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:1100px){.summary-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.summary-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+@media(max-width:420px){.summary-grid{grid-template-columns:1fr}}
+.summary-card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;border:1.5px solid transparent}
+.summary-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.1)}
+.summary-card.has-data{border-color:var(--brand-color)}
+.summary-card-top{height:6px;background:var(--surface3)}
+.summary-card.has-data .summary-card-top{background:var(--brand-color)}
+.summary-card-body{padding:14px}
+.summary-month-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.summary-badges{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.summary-badge{font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px;background:var(--surface2);color:var(--text2)}
+.summary-badge.active{background:var(--accent-lt);color:var(--accent-dk)}
+.summary-notes-preview{font-size:12px;color:var(--text2);line-height:1.55;max-height:52px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.summary-no-data{font-size:12px;color:var(--text3);font-style:italic}
+.summary-photos{display:flex;gap:4px;margin-top:10px}
+.summary-photo-thumb{width:36px;height:36px;border-radius:6px;object-fit:cover;flex-shrink:0}
+.summary-photo-more{width:36px;height:36px;border-radius:6px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text2);font-weight:600;flex-shrink:0}
+
+/* ── Day Modal ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:200;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:560px){.modal-overlay{align-items:center;padding:20px}}
+.day-modal{background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-width:500px;box-shadow:var(--shadow-lg);animation:sheetUp .25s cubic-bezier(.34,1.1,.64,1);overflow:hidden}
+@media(min-width:560px){.day-modal{border-radius:20px;animation:popIn .22s cubic-bezier(.34,1.4,.64,1)}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-grip{width:38px;height:4px;background:var(--surface3);border-radius:2px;margin:10px auto 0;display:block}
+@media(min-width:560px){.modal-grip{display:none}}
+.modal-top{padding:16px 20px 0;display:flex;align-items:flex-start;justify-content:space-between}
+.modal-titles h3{font-size:17px;font-weight:700;color:var(--text)}
+.modal-titles .msub{font-size:12px;color:var(--text2);margin-top:3px}
+.modal-x{width:30px;height:30px;border-radius:50%;background:var(--surface2);border:none;cursor:pointer;color:var(--text2);font-size:16px;display:flex;align-items:center;justify-content:center}
+.modal-x:hover{background:var(--surface3)}
+.modal-body{padding:14px 20px}
+.modal-ta{width:100%;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:12px;font-size:14px;font-family:var(--font);color:var(--text);background:var(--surface2);resize:none;height:135px;line-height:1.7;outline:none;transition:border-color .15s,background .15s}
+.modal-ta:focus{border-color:var(--brand-color);background:var(--surface)}
+.modal-ta::placeholder{color:var(--text3)}
+.modal-footer{padding:10px 20px 20px;display:flex;align-items:center;justify-content:space-between}
+.modal-right-btns{display:flex;gap:8px}
+.mbtn{padding:10px 18px;border-radius:20px;border:1px solid var(--border2);background:none;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);transition:background .12s}
+.mbtn:hover{background:var(--surface2)}
+.mbtn.primary-btn{background:var(--brand-color);color:#fff;border-color:var(--brand-color)}
+.mbtn.primary-btn:hover{opacity:.88}
+.mbtn.danger-btn{color:var(--red);border-color:rgba(255,59,48,.2)}
+.mbtn.danger-btn:hover{background:var(--red-lt)}
+
+/* ── Brand Modal ── */
+.brand-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
+.brand-modal{background:var(--surface);border-radius:20px;width:100%;max-width:380px;box-shadow:var(--shadow-lg);overflow:hidden;animation:popIn .22s cubic-bezier(.34,1.4,.64,1)}
+.brand-modal-head{padding:20px 22px 0;display:flex;align-items:center;justify-content:space-between}
+.brand-modal-head h3{font-size:17px;font-weight:700;color:var(--text)}
+.brand-modal-body{padding:18px 22px}
+.bm-label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:7px}
+.bm-input{width:100%;padding:12px 13px;border:1.5px solid var(--border2);border-radius:var(--radius-sm);font-size:14px;font-family:var(--font);color:var(--text);background:var(--surface2);outline:none;transition:border-color .15s;margin-bottom:18px}
+.bm-input:focus{border-color:var(--accent);background:var(--surface)}
+.color-swatches{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.swatch{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:transform .12s,border-color .12s}
+.swatch:hover{transform:scale(1.15)}
+.swatch.selected{border-color:var(--text)}
+.brand-modal-footer{padding:0 22px 22px;display:flex;gap:8px;justify-content:flex-end}
+.bm-btn{padding:10px 20px;border-radius:20px;border:1px solid var(--border2);background:none;font-size:14px;font-weight:500;cursor:pointer;color:var(--text);transition:background .12s}
+.bm-btn:hover{background:var(--surface2)}
+.bm-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bm-btn.primary:hover{opacity:.88}
+.bm-btn.danger{color:var(--red);border-color:rgba(255,59,48,.2)}
+.bm-btn.danger:hover{background:var(--red-lt)}
+
+/* ── Lightbox ── */
+.lightbox-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:400;display:flex;align-items:center;justify-content:center;cursor:zoom-out;animation:fadeIn .15s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.lightbox-overlay img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:var(--radius-sm);cursor:default}
+.lightbox-x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lightbox-x:hover{background:rgba(255,255,255,.22)}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:#1d1d1f;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:500;box-shadow:var(--shadow);z-index:500;display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:all .22s cubic-bezier(.34,1.2,.64,1);white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+.toast-dot.saving{background:#ff9f0a;animation:pulse .8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+@media(max-width:560px){.topbar{padding:0 16px}.brand-bar,.month-strip-bar{padding:0 16px}.cal-wrap{padding:12px}.cday{min-height:70px;padding:6px 4px}.sb-section{padding:16px}.summary-view{padding:16px}.topbar-sub{display:none}}
+</style>
+</head>
+<body>
+
+<div class="loading" id="loading"><div class="spinner"></div><p>Loading calendar…</p></div>
+
+<!-- Setup -->
+<div class="setup-bg" id="setupBg" style="display:none">
+  <div class="setup-card">
+    <div class="setup-hero">
+      <span class="emoji">📅</span>
+      <h2>Marketing Calendar 2026</h2>
+      <p>Connect a free Firebase database to save online and let your team edit from any device.</p>
+    </div>
+    <div class="setup-body">
+      <div class="setup-section-title">One-time setup — 2 minutes</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-text">Go to <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a> → Create a free project</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Build → Realtime Database → Create database</strong> → choose <strong>Start in test mode</strong></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-text">Copy your URL like <code>https://my-app-rtdb.firebaseio.com</code> and paste below</div></div>
+      </div>
+      <label class="field-lbl" for="dbUrlInput">Firebase Database URL</label>
+      <input class="field-inp" id="dbUrlInput" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com">
+      <button class="setup-cta" id="connectBtn">Connect & Open Calendar →</button>
+      <p class="setup-skip">No database? <a href="#" id="skipBtn">Use local storage only</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- App -->
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="app-icon"><span class="ai-mo" id="todayMo"></span><span class="ai-dy" id="todayDy"></span></div>
+      <div><div class="topbar-title">Marketing Calendar 2026</div><div class="topbar-sub" id="syncLabel">Local only</div></div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn primary" id="shareBtn">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12.5" cy="3.5" r="1.8"/><circle cx="3.5" cy="8" r="1.8"/><circle cx="12.5" cy="12.5" r="1.8"/><path d="M5.2 6.9l5.6-2.4M5.2 9.1l5.6 2.4"/></svg>
+        <span class="lbl">Share</span>
+      </button>
+      <button class="tb-btn" id="settingsBtn" title="Settings">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg>
+        <span class="lbl">Settings</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Brand bar -->
+  <div class="brand-bar">
+    <div class="brand-bar-inner" id="brandBar">
+      <button class="add-brand-btn" id="addBrandBtn" title="Add brand">+</button>
+    </div>
+  </div>
+
+  <!-- Month strip -->
+  <div class="month-strip-bar">
+    <div class="month-strip" id="monthStrip"></div>
+  </div>
+
+  <!-- Main -->
+  <div class="main-layout" id="mainLayout">
+    <div class="cal-wrap" id="calWrap">
+      <div class="cal-card">
+        <div class="cal-header"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+        <div class="cal-days" id="calDays"></div>
+      </div>
+    </div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-section">
+        <div class="sb-title"><span>📸 Month photos</span><span class="img-count" id="imgCount"></span></div>
+        <div class="imgs-grid" id="imgsGrid"></div>
+        <button class="add-photo-btn" id="addPhotoBtn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="14" height="10" rx="2.5"/><circle cx="5.5" cy="7.5" r="1.5"/><path d="M1 11.5l4-3 3 2.5 2.5-2 4.5 4"/></svg>
+          Add photos
+        </button>
+        <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
+      </div>
+      <div class="sb-section">
+        <div class="sb-title"><span id="notesTitle">📝 January activities</span></div>
+        <textarea class="notes-ta" id="notesTa" placeholder="• Campaign launches&#10;• Content schedule&#10;• Events &amp; deadlines&#10;• Goals &amp; key dates"></textarea>
+        <div class="notes-footer">
+          <span class="save-hint">⌘S to save</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="saved-pill" id="savedPill">✓ Saved</span>
+            <button class="save-btn" id="saveNotesBtn">Save</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Summary view (full width) -->
+  <div class="summary-view" id="summaryView">
+    <div class="summary-header">
+      <h2 id="summaryTitle">Year Overview</h2>
+      <p id="summarySubtitle">All 12 months at a glance — click any month to edit</p>
+    </div>
+    <div class="summary-grid" id="summaryGrid"></div>
+  </div>
+</div>
+
+<!-- Day Modal -->
+<div class="modal-overlay" id="modalOverlay" style="display:none">
+  <div class="day-modal">
+    <span class="modal-grip"></span>
+    <div class="modal-top">
+      <div class="modal-titles"><h3 id="modalH3"></h3><div class="msub" id="modalSub"></div></div>
+      <button class="modal-x" id="modalX">✕</button>
+    </div>
+    <div class="modal-body">
+      <textarea class="modal-ta" id="modalTa" placeholder="Add activities…&#10;• Social media post&#10;• Email send&#10;• Campaign launch&#10;• Content deadline"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="mbtn danger-btn" id="clearDayBtn">Clear</button>
+      <div class="modal-right-btns">
+        <button class="mbtn" id="cancelDayBtn">Cancel</button>
+        <button class="mbtn primary-btn" id="saveDayBtn">Save day</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Brand Modal -->
+<div class="brand-modal-overlay" id="brandModalOverlay" style="display:none">
+  <div class="brand-modal">
+    <div class="brand-modal-head">
+      <h3 id="brandModalTitle">New Brand</h3>
+      <button class="modal-x" id="brandModalX">✕</button>
+    </div>
+    <div class="brand-modal-body">
+      <label class="bm-label">Brand name</label>
+      <input class="bm-input" id="brandNameInput" placeholder="e.g. Main Brand, Client A…" maxlength="30">
+      <label class="bm-label">Brand color</label>
+      <div class="color-swatches" id="colorSwatches"></div>
+    </div>
+    <div class="brand-modal-footer" id="brandModalFooter">
+      <button class="bm-btn danger" id="deleteBrandBtn" style="display:none;margin-right:auto">Delete brand</button>
+      <button class="bm-btn" id="brandCancelBtn">Cancel</button>
+      <button class="bm-btn primary" id="brandSaveBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightbox" style="display:none">
+  <img id="lightboxImg" src="" alt="Photo">
+  <button class="lightbox-x" id="lightboxX">✕</button>
+</div>
+
+<div class="toast" id="toast"><span class="toast-dot" id="toastDot"></span><span id="toastText"></span></div>
+
+<script>
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MONTH_SHORT=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAYS_LONG=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const YEAR=2026;
+const TODAY=new Date();
+const BRAND_COLORS=["#0071e3","#34c759","#ff9f0a","#ff3b30","#bf5af2","#ff2d55","#5856d6","#1d1d1f"];
+
+// ── State ──────────────────────────────────────────────────
+let dbUrl='', cm=TODAY.getFullYear()===YEAR?TODAY.getMonth():0;
+let currentView='calendar'; // 'calendar' | 'summary'
+let currentBrandId='';
+let editDayKey=null, editingBrandId=null, selectedColor=BRAND_COLORS[0];
+
+// db structure: { brands:[{id,name,color}], data:{brandId:{dayNotes,monthNotes,monthImages}} }
+let db={ brands:[], data:{} };
+
+// ── Helpers ────────────────────────────────────────────────
+const ls={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function uid(){return 'b_'+Date.now()+'_'+Math.random().toString(36).slice(2,6)}
+
+// ── Firebase ───────────────────────────────────────────────
+async function fbGet(){if(!dbUrl)return null;try{const r=await fetch(dbUrl+'/mc2026v2.json');return r.ok?await r.json():null}catch{return null}}
+async function fbSet(payload){if(!dbUrl)return false;try{const r=await fetch(dbUrl+'/mc2026v2.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});return r.ok}catch{return false}}
+
+// ── Image compress ─────────────────────────────────────────
+function compressImage(file){return new Promise(resolve=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const r=Math.min(1200/img.width,1200/img.height,1),w=Math.round(img.width*r),h=Math.round(img.height*r),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(url);resolve(cv.toDataURL('image/jpeg',.74))};img.onerror=()=>{URL.revokeObjectURL(url);resolve(null)};img.src=url})}
+
+// ── Toast ──────────────────────────────────────────────────
+let _tt;
+function toast(msg,type='ok'){const el=document.getElementById('toast'),dot=document.getElementById('toastDot'),txt=document.getElementById('toastText');dot.className='toast-dot'+(type==='saving'?' saving':'');txt.textContent=msg;el.classList.add('show');clearTimeout(_tt);if(type!=='saving')_tt=setTimeout(()=>el.classList.remove('show'),2600)}
+
+// ── CSS brand color ────────────────────────────────────────
+function applyBrandColor(color){document.documentElement.style.setProperty('--brand-color',color)}
+
+// ── Current brand data ─────────────────────────────────────
+function getBrandData(){return db.data[currentBrandId]||(db.data[currentBrandId]={dayNotes:{},monthNotes:{},monthImages:{}}),db.data[currentBrandId]}
+function getCurrentBrand(){return db.brands.find(b=>b.id===currentBrandId)||db.brands[0]}
+
+// ── Save / Load ────────────────────────────────────────────
+async function saveAll(){
+  ls.set('mc2026v2',db);
+  if(dbUrl){toast('Saving…','saving');const ok=await fbSet(db);toast(ok?'✓ Saved & synced':'✓ Saved locally (sync failed)')}
+  else toast('✓ Saved locally');
+  const p=document.getElementById('savedPill');p.style.display='flex';clearTimeout(p._t);p._t=setTimeout(()=>p.style.display='none',2500);
+  renderBrandBar();renderStrip();
+}
+async function loadData(){
+  const local=ls.get('mc2026v2');if(local)db=local;
+  if(dbUrl){const remote=await fbGet();if(remote){db=remote;ls.set('mc2026v2',db)}}
+  if(!db.brands)db.brands=[];if(!db.data)db.data={};
+  if(db.brands.length===0){const id=uid();db.brands.push({id,name:'Main Brand',color:BRAND_COLORS[0]});db.data[id]={dayNotes:{},monthNotes:{},monthImages:{}}}
+  if(!currentBrandId||!db.brands.find(b=>b.id===currentBrandId))currentBrandId=db.brands[0].id;
+}
+
+// Poll
+let lastPoll=0;
+setInterval(async()=>{if(!dbUrl||Date.now()-lastPoll<35000)return;lastPoll=Date.now();const r=await fbGet();if(r){db=r;ls.set('mc2026v2',db);render()}},35000);
+
+// ── Render all ─────────────────────────────────────────────
+function render(){
+  const brand=getCurrentBrand();
+  if(brand)applyBrandColor(brand.color);
+  renderBrandBar();renderStrip();
+  if(currentView==='summary'){showSummaryView()}else{showCalendarView();renderCal();renderSidebar()}
+}
+
+function showCalendarView(){
+  document.getElementById('mainLayout').style.display='grid';
+  document.getElementById('summaryView').style.display='none';
+  currentView='calendar';
+}
+function showSummaryView(){
+  document.getElementById('mainLayout').style.display='none';
+  document.getElementById('summaryView').style.display='block';
+  currentView='summary';
+  renderSummary();
+}
+
+// ── Brand bar ──────────────────────────────────────────────
+function renderBrandBar(){
+  const bar=document.getElementById('brandBar');
+  // keep the + button, rebuild chips
+  const addBtn=document.getElementById('addBrandBtn');
+  bar.innerHTML='';
+  db.brands.forEach(b=>{
+    const chip=document.createElement('button');
+    chip.className='brand-chip'+(b.id===currentBrandId?' active':'');
+    if(b.id===currentBrandId)chip.style.background=b.color;
+    chip.innerHTML=`<span class="brand-dot" style="background:${b.id===currentBrandId?'rgba(255,255,255,.7)':b.color}"></span>${b.name}<button class="brand-edit-btn" title="Edit brand" data-id="${b.id}">✎</button>`;
+    chip.querySelector('.brand-edit-btn').onclick=e=>{e.stopPropagation();openBrandModal(b.id)};
+    chip.onclick=()=>{currentBrandId=b.id;applyBrandColor(b.color);render()};
+    bar.appendChild(chip);
+  });
+  bar.appendChild(addBtn);
+}
+
+// ── Month strip ────────────────────────────────────────────
+function renderStrip(){
+  const wrap=document.getElementById('monthStrip');
+  wrap.innerHTML='';
+  // Summary chip
+  const sum=document.createElement('button');
+  sum.className='mchip summary-chip'+(currentView==='summary'?' active':'');
+  sum.textContent='📊 Summary';
+  sum.onclick=()=>{currentView==='summary'?showCalendarView():showSummaryView();renderStrip()};
+  wrap.appendChild(sum);
+  // Month chips
+  const bd=getBrandData();
+  MONTHS.forEach((m,i)=>{
+    const btn=document.createElement('button');
+    btn.className='mchip'+(currentView==='calendar'&&i===cm?' active':'');
+    const hasDays=Object.keys(bd.dayNotes||{}).some(k=>k.startsWith(`${YEAR}-${i}-`));
+    const hasAny=bd.monthNotes?.[i]||(bd.monthImages?.[i]||[]).length||hasDays;
+    if(hasAny)btn.classList.add('has-data');
+    btn.innerHTML=MONTH_SHORT[i]+'<span class="mdot"></span>';
+    btn.setAttribute('aria-label',m);
+    btn.onclick=()=>{cm=i;currentView='summary'?showCalendarView():null;showCalendarView();renderStrip();renderCal();renderSidebar();setTimeout(()=>btn.scrollIntoView({block:'nearest',inline:'center'}),0)};
+    wrap.appendChild(btn);
+  });
+  document.getElementById('notesTitle').textContent='📝 '+MONTHS[cm]+' activities';
+  setTimeout(()=>{const a=wrap.querySelector('.active:not(.summary-chip)');if(a)a.scrollIntoView({block:'nearest',inline:'center'})},0);
+}
+
+// ── Calendar ───────────────────────────────────────────────
+function renderCal(){
+  const grid=document.getElementById('calDays');grid.innerHTML='';
+  const bd=getBrandData();
+  const brand=getCurrentBrand();
+  const chipBg=brand?(brand.color+'22'):'#e8f0fe';
+  const chipFg=brand?brand.color:'#1558b0';
+  const first=new Date(YEAR,cm,1).getDay(),total=new Date(YEAR,cm+1,0).getDate();
+  for(let i=0;i<first;i++){const d=document.createElement('div');d.className='cday blank';grid.appendChild(d)}
+  for(let d=1;d<=total;d++){
+    const cell=document.createElement('div');
+    const dow=new Date(YEAR,cm,d).getDay();
+    const isToday=TODAY.getFullYear()===YEAR&&TODAY.getMonth()===cm&&TODAY.getDate()===d;
+    cell.className='cday'+(dow===0?' sunday':'')+(isToday?' today':'');
+    const key=`${YEAR}-${cm}-${d}`;
+    const note=(bd.dayNotes||{})[key]||'';
+    const nr=document.createElement('div');nr.className='cday-num-row';
+    const num=document.createElement('div');num.className='cday-num';num.textContent=d;
+    nr.appendChild(num);cell.appendChild(nr);
+    if(note){
+      const lines=note.split('\n').filter(l=>l.trim());
+      lines.slice(0,2).forEach(line=>{const ch=document.createElement('div');ch.className='act-chip';ch.style.background=chipBg;ch.style.color=chipFg;ch.textContent=line.replace(/^[-•·]\s*/,'');cell.appendChild(ch)});
+      if(lines.length>2){const m=document.createElement('div');m.className='act-chip more-chip';m.textContent=`+${lines.length-2} more`;cell.appendChild(m)}
+    }
+    cell.onclick=()=>openDayModal(d,key,note);grid.appendChild(cell);
+  }
+}
+
+// ── Sidebar ────────────────────────────────────────────────
+function renderSidebar(){
+  const bd=getBrandData();
+  document.getElementById('notesTa').value=bd.monthNotes?.[cm]||'';
+  const imgs=bd.monthImages?.[cm]||[];
+  const grid=document.getElementById('imgsGrid');grid.innerHTML='';
+  imgs.forEach((img,i)=>{
+    const tile=document.createElement('div');tile.className='img-tile';
+    const el=document.createElement('img');el.src=img.src;el.alt='Photo';el.onclick=()=>openLightbox(img.src);
+    const del=document.createElement('button');del.className='img-tile-del';del.textContent='✕';del.onclick=e=>{e.stopPropagation();deletePhoto(i)};
+    tile.appendChild(el);tile.appendChild(del);grid.appendChild(tile);
+  });
+  document.getElementById('imgCount').textContent=imgs.length?`${imgs.length} photo${imgs.length>1?'s':''}` :'';
+}
+
+// ── Summary ────────────────────────────────────────────────
+function renderSummary(){
+  const bd=getBrandData();
+  const brand=getCurrentBrand();
+  document.getElementById('summaryTitle').textContent=`${brand?brand.name:'Brand'} — 2026 Overview`;
+  document.getElementById('summarySubtitle').textContent='All 12 months at a glance · Click a month to edit';
+  const grid=document.getElementById('summaryGrid');grid.innerHTML='';
+  MONTHS.forEach((m,i)=>{
+    const hasDays=Object.keys(bd.dayNotes||{}).some(k=>k.startsWith(`${YEAR}-${i}-`));
+    const notes=bd.monthNotes?.[i]||'';
+    const imgs=bd.monthImages?.[i]||[];
+    const hasAny=notes||imgs.length||hasDays;
+    // count activities
+    const actCount=Object.keys(bd.dayNotes||{}).filter(k=>k.startsWith(`${YEAR}-${i}-`)).length;
+
+    const card=document.createElement('div');
+    card.className='summary-card'+(hasAny?' has-data':'');
+    if(hasAny&&brand)card.style.borderColor=brand.color;
+
+    const topBar=document.createElement('div');topBar.className='summary-card-top';
+    if(hasAny&&brand)topBar.style.background=brand.color;
+
+    const body=document.createElement('div');body.className='summary-card-body';
+
+    const mname=document.createElement('div');mname.className='summary-month-name';
+    mname.innerHTML=`<span>${m}</span>`;
+
+    const badges=document.createElement('div');badges.className='summary-badges';
+    if(actCount>0){const b=document.createElement('span');b.className='summary-badge active';b.textContent=`${actCount} day${actCount>1?'s':''} with activities`;badges.appendChild(b)}
+    if(imgs.length>0){const b=document.createElement('span');b.className='summary-badge';b.textContent=`${imgs.length} photo${imgs.length>1?'s':''}`;badges.appendChild(b)}
+
+    const noteEl=document.createElement('div');
+    if(notes){noteEl.className='summary-notes-preview';noteEl.textContent=notes}
+    else{noteEl.className='summary-no-data';noteEl.textContent='No notes added yet'}
+
+    body.appendChild(mname);body.appendChild(badges);body.appendChild(noteEl);
+
+    // Photo strip
+    if(imgs.length){
+      const strip=document.createElement('div');strip.className='summary-photos';
+      imgs.slice(0,3).forEach(img=>{const el=document.createElement('img');el.className='summary-photo-thumb';el.src=img.src;el.alt='';strip.appendChild(el)});
+      if(imgs.length>3){const more=document.createElement('div');more.className='summary-photo-more';more.textContent=`+${imgs.length-3}`;strip.appendChild(more)}
+      body.appendChild(strip);
+    }
+
+    card.appendChild(topBar);card.appendChild(body);
+    card.onclick=()=>{cm=i;showCalendarView();renderStrip();renderCal();renderSidebar()};
+    grid.appendChild(card);
+  });
+}
+
+// ── Day Modal ──────────────────────────────────────────────
+function openDayModal(d,key,note){
+  editDayKey=key;
+  const dow=DAYS_LONG[new Date(YEAR,cm,d).getDay()];
+  document.getElementById('modalH3').textContent=`${MONTHS[cm]} ${d}`;
+  document.getElementById('modalSub').textContent=`${dow}, ${MONTHS[cm]} ${d}, ${YEAR}`;
+  document.getElementById('modalTa').value=note;
+  document.getElementById('modalOverlay').style.display='flex';
+  setTimeout(()=>document.getElementById('modalTa').focus(),80);
+}
+function closeDayModal(){document.getElementById('modalOverlay').style.display='none';editDayKey=null}
+document.getElementById('saveDayBtn').onclick=async()=>{
+  const v=document.getElementById('modalTa').value.trim();
+  const bd=getBrandData();if(!bd.dayNotes)bd.dayNotes={};
+  if(v)bd.dayNotes[editDayKey]=v;else delete bd.dayNotes[editDayKey];
+  closeDayModal();await saveAll();renderCal();
+};
+document.getElementById('clearDayBtn').onclick=()=>document.getElementById('modalTa').value='';
+document.getElementById('cancelDayBtn').onclick=closeDayModal;
+document.getElementById('modalX').onclick=closeDayModal;
+document.getElementById('modalOverlay').onclick=e=>{if(e.target===document.getElementById('modalOverlay'))closeDayModal()};
+
+// ── Notes ──────────────────────────────────────────────────
+document.getElementById('saveNotesBtn').onclick=async()=>{
+  const bd=getBrandData();if(!bd.monthNotes)bd.monthNotes={};
+  bd.monthNotes[cm]=document.getElementById('notesTa').value;
+  await saveAll();
+};
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();document.getElementById('saveNotesBtn').click()}
+  if(e.key==='Escape'){closeDayModal();closeBrandModal();document.getElementById('lightbox').style.display='none'}
+});
+
+// ── Photos ─────────────────────────────────────────────────
+document.getElementById('addPhotoBtn').onclick=()=>document.getElementById('photoInput').click();
+document.getElementById('photoInput').onchange=async e=>{
+  const files=Array.from(e.target.files);if(!files.length)return;
+  toast('Compressing photos…','saving');
+  const bd=getBrandData();if(!bd.monthImages)bd.monthImages={};if(!bd.monthImages[cm])bd.monthImages[cm]=[];
+  for(const f of files){if(f.size>12*1024*1024){toast(`"${f.name}" too large (max 12MB)`);continue}const c=await compressImage(f);if(c)bd.monthImages[cm].push({src:c,name:f.name,ts:Date.now()})}
+  e.target.value='';await saveAll();renderSidebar();
+};
+async function deletePhoto(idx){if(!confirm('Remove this photo?'))return;getBrandData().monthImages[cm].splice(idx,1);await saveAll();renderSidebar()}
+
+// ── Lightbox ───────────────────────────────────────────────
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').style.display='flex'}
+document.getElementById('lightboxX').onclick=()=>document.getElementById('lightbox').style.display='none';
+document.getElementById('lightbox').onclick=e=>{if(e.target===document.getElementById('lightbox'))document.getElementById('lightbox').style.display='none'};
+
+// ── Brand Modal ────────────────────────────────────────────
+function openBrandModal(brandId=null){
+  editingBrandId=brandId;
+  const brand=brandId?db.brands.find(b=>b.id===brandId):null;
+  document.getElementById('brandModalTitle').textContent=brand?'Edit Brand':'New Brand';
+  document.getElementById('brandNameInput').value=brand?brand.name:'';
+  selectedColor=brand?brand.color:BRAND_COLORS[0];
+  document.getElementById('deleteBrandBtn').style.display=brand&&db.brands.length>1?'block':'none';
+  // swatches
+  const sw=document.getElementById('colorSwatches');sw.innerHTML='';
+  BRAND_COLORS.forEach(c=>{const s=document.createElement('div');s.className='swatch'+(c===selectedColor?' selected':'');s.style.background=c;s.onclick=()=>{selectedColor=c;sw.querySelectorAll('.swatch').forEach(x=>x.classList.remove('selected'));s.classList.add('selected')};sw.appendChild(s)});
+  document.getElementById('brandModalOverlay').style.display='flex';
+  setTimeout(()=>document.getElementById('brandNameInput').focus(),80);
+}
+function closeBrandModal(){document.getElementById('brandModalOverlay').style.display='none';editingBrandId=null}
+document.getElementById('brandSaveBtn').onclick=async()=>{
+  const name=document.getElementById('brandNameInput').value.trim();
+  if(!name){alert('Please enter a brand name');return}
+  if(editingBrandId){
+    const b=db.brands.find(x=>x.id===editingBrandId);if(b){b.name=name;b.color=selectedColor}
+    if(currentBrandId===editingBrandId)applyBrandColor(selectedColor);
+  } else {
+    const id=uid();db.brands.push({id,name,color:selectedColor});db.data[id]={dayNotes:{},monthNotes:{},monthImages:{}};
+    currentBrandId=id;applyBrandColor(selectedColor);
+  }
+  closeBrandModal();await saveAll();render();
+};
+document.getElementById('deleteBrandBtn').onclick=async()=>{
+  if(!confirm(`Delete "${db.brands.find(b=>b.id===editingBrandId)?.name}"? All data will be lost.`))return;
+  db.brands=db.brands.filter(b=>b.id!==editingBrandId);
+  delete db.data[editingBrandId];
+  currentBrandId=db.brands[0].id;applyBrandColor(db.brands[0].color);
+  closeBrandModal();await saveAll();render();
+};
+document.getElementById('brandCancelBtn').onclick=closeBrandModal;
+document.getElementById('brandModalX').onclick=closeBrandModal;
+document.getElementById('brandModalOverlay').onclick=e=>{if(e.target===document.getElementById('brandModalOverlay'))closeBrandModal()};
+document.getElementById('addBrandBtn').onclick=()=>openBrandModal(null);
+
+// ── Share ──────────────────────────────────────────────────
+document.getElementById('shareBtn').onclick=()=>{
+  const base=location.href.split('?')[0];
+  const url=dbUrl?`${base}?db=${encodeURIComponent(dbUrl)}`:base;
+  if(navigator.share)navigator.share({title:'Marketing Calendar 2026',url}).catch(()=>{});
+  else navigator.clipboard.writeText(url).then(()=>toast('✓ Link copied!')).catch(()=>prompt('Copy this link:',url));
+};
+document.getElementById('settingsBtn').onclick=()=>{document.getElementById('dbUrlInput').value=dbUrl;document.getElementById('setupBg').style.display='flex'};
+
+// ── Setup ──────────────────────────────────────────────────
+async function startApp(url){
+  dbUrl=(url||'').trim().replace(/\/+$/,'');
+  ls.set('mc2026v2_db',dbUrl);
+  document.getElementById('syncLabel').textContent=dbUrl?'Synced online':'Local only';
+  document.getElementById('setupBg').style.display='none';
+  document.getElementById('loading').style.display='flex';
+  await loadData();lastPoll=Date.now();
+  document.getElementById('loading').style.display='none';
+  const appEl=document.getElementById('app');appEl.style.display='flex';
+  const mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][TODAY.getMonth()].toUpperCase();
+  document.getElementById('todayMo').textContent=mo;
+  document.getElementById('todayDy').textContent=TODAY.getDate();
+  render();
+}
+document.getElementById('connectBtn').onclick=async()=>{
+  const val=document.getElementById('dbUrlInput').value.trim();
+  if(val&&!val.startsWith('https://')){alert('URL must start with https://');return}
+  await startApp(val);
+};
+document.getElementById('skipBtn').onclick=async e=>{e.preventDefault();await startApp('')};
+
+// ── Boot ───────────────────────────────────────────────────
+(async()=>{
+  const params=new URLSearchParams(location.search);
+  const urlDb=params.get('db');
+  const savedDb=ls.get('mc2026v2_db');
+  const toUse=urlDb?decodeURIComponent(urlDb):(savedDb||'');
+  if(toUse)await startApp(toUse);
+  else{document.getElementById('loading').style.display='none';document.getElementById('setupBg').style.display='flex'}
+})();
+</script>
+</body>
+</html>
